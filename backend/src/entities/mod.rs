@@ -1,0 +1,23 @@
+//! One file per database table.
+pub mod accounts;
+pub mod company;
+pub mod contacts;
+pub mod deal_people;
+pub mod deals;
+pub mod doings;
+pub mod enrolments;
+pub mod events;
+pub mod follows;
+pub mod messages;
+pub mod notices;
+pub mod people;
+pub mod promises;
+pub mod quote_lines;
+pub mod quotes;
+pub mod sendings;
+pub mod sequence_steps;
+pub mod sequences;
+pub mod sessions;
+pub mod tasks;
+pub mod threads;
+pub mod tries;

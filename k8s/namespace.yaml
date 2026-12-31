@@ -1,0 +1,5 @@
+# Everything of Alpenglow lives in its own space. Delete it, and all is gone.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: alpenglow

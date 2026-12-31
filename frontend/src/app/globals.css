@@ -1,0 +1,300 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * White sheets, thin lines and one blue. Everything else that has a colour means something: red to blue is how warm a customer
+ * is, a stage of a deal has its own hue, green went well, orange asks for attention, and berry is lost or broken.
+ */
+:root {
+  --page: #f5f6f9;
+  --sheet: #ffffff;
+  --well: #f3f4f8;
+  --lit: #ffffff;
+  --groove: #e6e8ef;
+  --ink: #141824;
+  --soft: #636a7c;
+  --line: #e8eaf0;
+  --main: #2b4bf2;
+  --go: #2b4bf2;
+  --on-go: #ffffff;
+  --tint: #eef1ff;
+  --tint-ink: #2340d0;
+  --picked: #f0f3ff;
+  --glow: #f0523d;
+  --glow-ink: #b83220;
+  --glow-soft: #ffebe7;
+  --cold: #4a9fe0;
+  --cold-ink: #1c649b;
+  --cold-soft: #e6f2fc;
+  --amber: #f5a524;
+  --amber-ink: #935100;
+  --amber-soft: #fff2d9;
+  --good: #12a36f;
+  --good-ink: #0c7a52;
+  --good-soft: #e2f6ed;
+  --warn: #d92d4b;
+  --warn-ink: #b3213c;
+  --warn-soft: #fde8ec;
+  --ridge-1: #2b4bf2;
+  --ridge-2: #7f93fa;
+  --ridge-3: #c3ccfd;
+  --ridge-4: #e6eaff;
+  --lead: #8a93a8;
+  --qualified: #2f86ff;
+  --proposal: #8b5cf6;
+  --terms: #f59e0b;
+  --shade: 0 1px 2px rgb(20 24 36 / 0.05);
+  --lift: 0 0 0 1px rgb(20 24 36 / 0.05), 0 18px 50px -14px rgb(20 24 36 / 0.28);
+  color-scheme: light;
+}
+.dark {
+  --page: #0d0f15;
+  --sheet: #12141b;
+  --well: #1b1e29;
+  --lit: #3a4056;
+  --groove: #2b3041;
+  --ink: #eef0f7;
+  --soft: #9ba2b7;
+  --line: #242836;
+  --main: #7c93ff;
+  --go: #7c93ff;
+  --on-go: #0d1020;
+  --tint: #1d2442;
+  --tint-ink: #b3c0ff;
+  --picked: #1a2038;
+  --glow: #ff7a66;
+  --glow-ink: #ffab9d;
+  --glow-soft: #3d1f1b;
+  --cold: #6fb5ec;
+  --cold-ink: #a5d3f7;
+  --cold-soft: #16293b;
+  --amber: #f5b34a;
+  --amber-ink: #f7c97d;
+  --amber-soft: #35270f;
+  --good: #3ecf95;
+  --good-ink: #7fe0b8;
+  --good-soft: #11312a;
+  --warn: #ff6f88;
+  --warn-ink: #ff9fb0;
+  --warn-soft: #3f1822;
+  --ridge-1: #7c93ff;
+  --ridge-2: #5468c4;
+  --ridge-3: #35417a;
+  --ridge-4: #20284a;
+  --lead: #8a93a8;
+  --qualified: #4c97ff;
+  --proposal: #a07bff;
+  --terms: #f5ad3a;
+  --shade: none;
+  --lift: 0 0 0 1px rgb(238 240 247 / 0.08), 0 24px 60px -12px rgb(0 0 0 / 0.8);
+  color-scheme: dark;
+}
+:root,
+.dark {
+  --background: var(--page);
+  --foreground: var(--ink);
+  --card: var(--sheet);
+  --card-foreground: var(--ink);
+  --popover: var(--sheet);
+  --popover-foreground: var(--ink);
+  --primary: var(--go);
+  --primary-foreground: var(--on-go);
+  --secondary: var(--well);
+  --secondary-foreground: var(--ink);
+  --muted: var(--well);
+  --muted-foreground: var(--soft);
+  --accent: var(--well);
+  --accent-foreground: var(--ink);
+  --destructive: var(--warn-ink);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--main);
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-instrument);
+  --color-page: var(--page);
+  --color-sheet: var(--sheet);
+  --color-well: var(--well);
+  --color-lit: var(--lit);
+  --color-groove: var(--groove);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-main: var(--main);
+  --color-go: var(--go);
+  --color-on-go: var(--on-go);
+  --color-tint: var(--tint);
+  --color-tint-ink: var(--tint-ink);
+  --color-picked: var(--picked);
+  --color-glow: var(--glow);
+  --color-glow-ink: var(--glow-ink);
+  --color-glow-soft: var(--glow-soft);
+  --color-cold: var(--cold);
+  --color-cold-ink: var(--cold-ink);
+  --color-cold-soft: var(--cold-soft);
+  --color-amber: var(--amber);
+  --color-amber-ink: var(--amber-ink);
+  --color-amber-soft: var(--amber-soft);
+  --color-good: var(--good);
+  --color-good-ink: var(--good-ink);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-ink: var(--warn-ink);
+  --color-warn-soft: var(--warn-soft);
+  --color-ridge-1: var(--ridge-1);
+  --color-ridge-2: var(--ridge-2);
+  --color-ridge-3: var(--ridge-3);
+  --color-ridge-4: var(--ridge-4);
+  --color-lead: var(--lead);
+  --color-qualified: var(--qualified);
+  --color-proposal: var(--proposal);
+  --color-terms: var(--terms);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
+  --radius-3xl: 16px;
+  --shadow-card: var(--shade);
+  --shadow-lift: var(--lift);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-page text-ink antialiased;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    
+    line-height: 1.4;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  strong,
+  b {
+    font-weight: 600;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--tint);
+    color: var(--tint-ink);
+  }
+}
+
+/* A row or a strip that runs from one edge of the view to the other. --pad is the space the view keeps at its sides. */
+@utility bleed {
+  margin-inline: calc(var(--pad) * -1);
+  padding-inline: var(--pad);
+}
+/* What has no date or signature yet is hatched, so it never looks like money in the bank, also without colours. */
+@utility hatch {
+  background: repeating-linear-gradient(-45deg, var(--ridge-2) 0 2px, transparent 2px 7px);
+}
+/* From cold to warm. The same scale lies under every customer. */
+@utility warmth {
+  background: linear-gradient(90deg, #4a9fe0, #9fc3df 28%, #f7cf73 52%, #f58a3c 76%, #f0523d);
+}
+@utility no-bar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+/* What a view shows comes up when it opens. */
+@utility come {
+  animation: come 0.45s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+@keyframes come {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+:root {
+  --pad: 1rem;
+}
+@media (width >= 40rem) {
+  :root {
+    --pad: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* A sheet of paper has the colours of the day, also at night. */
+.paper {
+  --sheet: #ffffff;
+  --ink: #141824;
+  --soft: #636a7c;
+  --line: #e2e5ec;
+  --well: #f3f4f8;
+  --main: #2b4bf2;
+  color-scheme: light;
+}
+
+/* Day turns into night from the button outwards. The button does the drawing. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* On paper there is only the sheet. */
+@page {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

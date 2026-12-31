@@ -1,0 +1,15 @@
+# The only door from outside: port 30370 of the node, which is http://localhost:3700 on this computer.
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: alpenglow
+  labels: { app: frontend, app.kubernetes.io/part-of: alpenglow }
+spec:
+  type: NodePort
+  selector: { app: frontend }
+  ports:
+    - name: http
+      port: 3000
+      targetPort: http
+      nodePort: 30370
